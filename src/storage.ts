@@ -17,14 +17,14 @@ function isMerchant(x: unknown): x is Merchant {
 export function loadMerchants(): Merchant[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return SEED_MERCHANTS;
+    if (!raw) return [...SEED_MERCHANTS];
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.every(isMerchant) && parsed.length) {
       return parsed as Merchant[];
     }
-    return SEED_MERCHANTS;
+    return [...SEED_MERCHANTS];
   } catch {
-    return SEED_MERCHANTS;
+    return [...SEED_MERCHANTS];
   }
 }
 
@@ -43,5 +43,8 @@ export function resetMerchants(): Merchant[] {
   } catch {
     // ignore
   }
-  return SEED_MERCHANTS;
+  // Return a fresh array reference (not the SEED_MERCHANTS singleton) so React
+  // always registers this as a state change, even when the current state
+  // already happens to equal the seed data (e.g. reset clicked before any edit).
+  return [...SEED_MERCHANTS];
 }

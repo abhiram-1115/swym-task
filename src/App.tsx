@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  Check,
   IndianRupee,
   Radar,
   RotateCcw,
@@ -50,6 +51,7 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [bandFilter, setBandFilter] = useState<BandFilter>('All');
   const [sortKey, setSortKey] = useState<SortKey>('score');
+  const [justReset, setJustReset] = useState(false);
 
   const rows: Row[] = useMemo(
     () =>
@@ -106,7 +108,19 @@ export default function App() {
     const seed = resetMerchants();
     setMerchants(seed);
     setSelectedId(null);
+    // Clear filters too, otherwise an active search/band filter can make the
+    // reset look like a no-op even though the underlying data did change.
+    setQuery('');
+    setBandFilter('All');
+    setSortKey('score');
+    setJustReset(true);
   };
+
+  useEffect(() => {
+    if (!justReset) return;
+    const t = setTimeout(() => setJustReset(false), 1600);
+    return () => clearTimeout(t);
+  }, [justReset]);
 
   return (
     <div className="min-h-full">
@@ -126,8 +140,17 @@ export default function App() {
             </p>
           </div>
           <Button variant="outline" onClick={handleReset}>
-            <RotateCcw className="h-4 w-4" />
-            Reset to seed data
+            {justReset ? (
+              <>
+                <Check className="h-4 w-4" />
+                Reset
+              </>
+            ) : (
+              <>
+                <RotateCcw className="h-4 w-4" />
+                Reset to seed data
+              </>
+            )}
           </Button>
         </header>
 
