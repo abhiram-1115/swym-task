@@ -1,32 +1,26 @@
 import type { RiskBand } from './types';
 
-export const BAND_STYLES: Record<
-  RiskBand,
-  { badge: string; bar: string; dot: string; text: string }
-> = {
-  High: {
-    badge: 'bg-rose-100 text-rose-700 ring-1 ring-inset ring-rose-200',
-    bar: 'bg-rose-500',
-    dot: 'bg-rose-500',
-    text: 'text-rose-600',
-  },
-  Medium: {
-    badge: 'bg-amber-100 text-amber-700 ring-1 ring-inset ring-amber-200',
-    bar: 'bg-amber-500',
-    dot: 'bg-amber-500',
-    text: 'text-amber-600',
-  },
-  Low: {
-    badge: 'bg-emerald-100 text-emerald-700 ring-1 ring-inset ring-emerald-200',
-    bar: 'bg-emerald-500',
-    dot: 'bg-emerald-500',
-    text: 'text-emerald-600',
-  },
+/**
+ * Risk bands map to shadcn's semantic badge variants only. High risk is the
+ * only band that uses an accent color (destructive/red); Medium and Low stay
+ * neutral so severity reads through the label and score, not a color scale.
+ */
+export const BAND_VARIANT: Record<RiskBand, 'destructive' | 'secondary' | 'outline'> = {
+  High: 'destructive',
+  Medium: 'secondary',
+  Low: 'outline',
 };
 
-export const currency = (n: number) =>
-  n.toLocaleString('en-US', {
+/** Neutral progress-bar fill per band. No color scale beyond the destructive accent. */
+export const BAND_BAR: Record<RiskBand, string> = {
+  High: 'bg-destructive',
+  Medium: 'bg-foreground/60',
+  Low: 'bg-foreground/30',
+};
+
+export const rupee = (n: number) =>
+  n.toLocaleString('en-IN', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'INR',
     maximumFractionDigits: 0,
   });

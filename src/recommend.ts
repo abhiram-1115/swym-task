@@ -5,7 +5,7 @@ const PLAYBOOK: Record<SignalKey, Omit<Recommendation, 'driver'>> = {
   payment: {
     action: 'Trigger dunning flow and have billing reach out within 24h.',
     rationale:
-      'A failed payment is a near-term, concrete churn event — recover it before the account lapses.',
+      'A failed payment is a near-term, concrete churn event, recover it before the account lapses.',
   },
   loginRecency: {
     action: 'Book a CSM re-onboarding call and send an ROI recap of what they are missing.',
@@ -25,7 +25,7 @@ const PLAYBOOK: Record<SignalKey, Omit<Recommendation, 'driver'>> = {
   adoption: {
     action: 'Send a targeted tutorial for the highest-value feature they have not adopted.',
     rationale:
-      'Shallow feature adoption means the account never became sticky — deepen value realization.',
+      'Shallow feature adoption means the account never became sticky, deepen value realization.',
   },
   sentiment: {
     action: 'Set up an executive check-in to rebuild the relationship and capture concerns.',
@@ -45,7 +45,7 @@ const HARD_SIGNALS: SignalKey[] = ['payment'];
  * Deterministic recommendation.
  *
  * Priority order:
- *  1. Any active HARD signal (e.g. failed payment) — surfaced even for an
+ *  1. Any active HARD signal (e.g. failed payment), surfaced even for an
  *     otherwise-Low-risk merchant, since it is the most time-critical next step.
  *  2. Otherwise, the dominant scoring driver, but only once risk is Medium+.
  *  3. Otherwise, "monitor".
@@ -60,7 +60,7 @@ export function recommend(assessment: RiskAssessment): Recommendation {
 
   if (!assessment.dominant || assessment.band === 'Low') {
     return {
-      action: 'Monitor — no intervention needed this cycle.',
+      action: 'Monitor. No intervention needed this cycle.',
       rationale: 'No signal is driving meaningful churn risk right now.',
       driver: 'none',
     };

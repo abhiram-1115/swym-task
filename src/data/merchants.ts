@@ -204,7 +204,7 @@ export const SEED_MERCHANTS: Merchant[] = [
     npsCategory: 'detractor',
     supportSentiment: 'negative',
   },
-  // --- Edge cases (SPEC §7) ---
+  // Edge cases (SPEC section 7)
   {
     // Brand-new account: 0 months tenure, healthy engagement. Should NOT be
     // flagged High just because it is new.

@@ -7,7 +7,7 @@ export interface Merchant {
   id: string;
   name: string;
   plan: Plan;
-  mrr: number;
+  mrr: number; // monthly recurring revenue, INR
   tenureMonths: number;
 
   // Engagement

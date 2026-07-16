@@ -1,4 +1,4 @@
-# Retention Radar — Merchant Churn-Risk Dashboard
+# Retention Radar: Merchant Churn-Risk Dashboard
 
 A dashboard that flags merchants at risk of churning and recommends a concrete
 next step for each one. Built for the CX AI-Proficiency build round.
@@ -8,7 +8,7 @@ next step for each one. Built for the CX AI-Proficiency build round.
 ## What it does
 
 - Scores every merchant 0–100 for churn risk using a **transparent weighted
-  heuristic** (no black-box ML — there is no historical data to train on).
+  heuristic** (no black-box ML, there is no historical data to train on).
 - Shows the **per-signal breakdown** so every score is explainable.
 - Recommends a **deterministic next step** based on the dominant risk driver,
   with a priority override for hard signals (e.g. failed payment).
@@ -33,7 +33,7 @@ Bands: **Low 0–39 · Medium 40–69 · High 70–100**
 ## Tech
 
 Vite + React + TypeScript + Tailwind. Scoring/recommendation are pure functions
-with unit tests. Fully static — deploys to GitHub Pages.
+with unit tests. Fully static, deploys to GitHub Pages.
 
 ## Local development
 
