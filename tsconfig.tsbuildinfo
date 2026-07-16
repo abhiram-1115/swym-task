@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/recommend.ts","./src/scoring.test.ts","./src/scoring.ts","./src/storage.ts","./src/types.ts","./src/ui.ts","./src/components/merchantdrawer.tsx","./src/components/riskbadge.tsx","./src/data/merchants.ts"],"errors":true,"version":"5.9.3"}
